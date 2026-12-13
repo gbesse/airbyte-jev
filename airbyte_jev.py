@@ -7,7 +7,13 @@ from jev_common import JevClient
 def transform(lines, out, *, field, question, threshold=0.8, client=None):
     client = client or JevClient(question, threshold=threshold)
     for line in lines:
+        if not line.strip():
+            continue
+        if len(line) > 1_000_000 or len(line.encode("utf-8")) > 1_000_000:
+            raise ValueError("Ligne trop longue / Line too long / Línea demasiado larga")
         message = json.loads(line)
+        if not isinstance(message, dict):
+            raise ValueError("Objet JSON requis / JSON object required / Se requiere objeto JSON")
         if message.get('type') == 'RECORD':
             data = message['record']['data']
             if not isinstance(data, dict):

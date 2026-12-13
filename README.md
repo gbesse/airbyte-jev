@@ -41,3 +41,12 @@ ES: si Python no encuentra los certificados raíz, defina `SSL_CERT_FILE` con un
 Platform / Plateforme / Plataforma: [Airbyte documentation](https://docs.airbyte.com/platform/understanding-airbyte/airbyte-protocol).
 
 MIT license. Community project; not an official Airbyte integration.
+
+
+## Mise à jour / Update / Actualización
+
+Le flux ignore les séparateurs vides et vérifie une limite de 1 Mo UTF-8 par message avant le décodage JSON.
+
+Skip empty stream separators and bound each message to 1 MB of UTF-8 before JSON decoding.
+
+Omitir separadores vacíos y limitar cada mensaje a 1 MB de UTF-8 antes de decodificar JSON.
